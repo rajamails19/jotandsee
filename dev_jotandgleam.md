@@ -1,0 +1,12 @@
+# Dev Log — Jotify (jotandgleam)
+
+| Command | What Claude Did | Key Takeaways & Snippet |
+|---|---|---|
+| Comment out authentication, keep hero image | Commented out auth redirect + user checks in `src/routes/index.tsx`, used a fake `"demo-user-123"` user id | **Broke the app** — `user_id` column is UUID; a plain string fails with `invalid input syntax for type uuid`. Lesson: bypassing auth on a Supabase app with RLS + UUID FKs isn't a comment-out job. |
+| Put authentication back | Restored original auth code exactly (redirect, loading gate, `user.id` inserts) | When auth is woven into data access (RLS policies use `auth.uid()`), keep it. `git diff` was empty — no commits existed yet, so restore was manual. |
+| Login with Google fails (404 on `~oauth/initiate`) | Diagnosed: Lovable's OAuth helper endpoint only exists on Lovable's hosting, not local Vite dev | `lovable.auth.signInWithOAuth()` hits `/~oauth/initiate` — a Lovable Cloud route. Google login works on `preview--*.lovable.app`, not localhost. |
+| Email/password login fails (400 from Supabase) | Found the Jotify Supabase project (`uxwocnswmkdqogwwlrzq`) was created under the Lovable **Google** account; user's own Supabase dashboard is under **GitHub** account — no access | Lovable Cloud provisions its own Supabase project you may not own. Check `.env` project ref vs what's in your dashboard. |
+| Use existing Supabase from apple-notes-clone | Pointed `.env` at portfolio project (`bbzyyxomctmdhownbilb`) | New error: `Could not find the 'category' column of 'notes'` — that project already had a **different** `notes` table (Apple Notes clone schema, locked grants). Two apps, one table name = collision. |
+| "Test it yourself properly" | Renamed Jotify's table to `jots` (all 5 `.from("notes")` call sites + `types.ts`), gave user one SQL block (table + RLS + trigger), created confirmed test user via admin API, started background poll for table creation, then drove the browser: signed in, verified 9-jot seed, wrote a jot, checked Categories page + console | **Fix = table isolation.** `sed -i '' 's/\.from("notes")/.from("jots")/g'` + rename in generated `types.ts`. Admin API can create pre-confirmed users: `POST /auth/v1/admin/users {"email_confirm":true}`. Background poll on PostgREST error code `PGRST205` detects when a table starts existing. |
+
+**Final state:** Jotify runs locally against the shared portfolio Supabase, fully isolated in its own `jots` table with RLS. Auth (email/password) verified end-to-end. Test user: `claude.tester@jotify.dev`.
