@@ -45,12 +45,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="glass max-w-md rounded-4xl p-10 text-center">
-        <h1 className="text-xl font-display text-foreground">
-          Something didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Give it another try, or head home.
-        </p>
+        <h1 className="text-xl font-display text-foreground">Something didn't load</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Give it another try, or head home.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -77,7 +73,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+      },
+      { name: "theme-color", content: "#fbf3fb" },
       { title: "Jotify — Premium daily jot-down for curious minds" },
       {
         name: "description",

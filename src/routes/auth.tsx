@@ -95,7 +95,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-[100dvh] lg:grid-cols-2">
       <div className="relative hidden overflow-hidden lg:block">
         <img
           src={heroMascot}
@@ -113,9 +113,9 @@ function AuthPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-center p-6 sm:p-12">
+      <div className="flex items-center justify-center px-5 py-10 sm:p-12">
         <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-2">
+          <div className="mb-6 flex items-center gap-2 sm:mb-8">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]">
               <Sparkles className="h-5 w-5" />
             </span>
@@ -124,23 +124,28 @@ function AuthPage() {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl leading-tight sm:text-5xl">
+          <h1 className="font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
             {mode === "signin" ? "Welcome back." : "Start your notebook."}
           </h1>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             {mode === "signin"
               ? "Sign in to keep jotting."
               : "One home for Spanish, Piano, Chess, AI, Rubik — anything."}
           </p>
 
-          <form onSubmit={handleEmail} className="mt-8 space-y-3">
+          <form onSubmit={handleEmail} className="mt-7 space-y-3 sm:mt-8">
             <input
               type="email"
               required
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="glass w-full rounded-2xl px-5 py-3.5 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              autoComplete="email"
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              /* text-base (16px) keeps iOS from zooming the page on focus */
+              className="glass w-full rounded-2xl px-5 py-3.5 text-base outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring sm:text-sm"
             />
             <input
               type="password"
@@ -149,7 +154,8 @@ function AuthPage() {
               placeholder="Password (min 6 chars)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="glass w-full rounded-2xl px-5 py-3.5 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+              className="glass w-full rounded-2xl px-5 py-3.5 text-base outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring sm:text-sm"
             />
             <button
               type="submit"

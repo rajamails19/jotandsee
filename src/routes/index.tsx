@@ -14,14 +14,12 @@ export const Route = createFileRoute("/")({
       { title: "Jot-Down · Jotify" },
       {
         name: "description",
-        content:
-          "Jot a tiny learning. It becomes a beautiful glass tile in your dashboard.",
+        content: "Jot a tiny learning. It becomes a beautiful glass tile in your dashboard.",
       },
       { property: "og:title", content: "Jot-Down · Jotify" },
       {
         property: "og:description",
-        content:
-          "Jot a tiny learning. It becomes a beautiful glass tile in your dashboard.",
+        content: "Jot a tiny learning. It becomes a beautiful glass tile in your dashboard.",
       },
     ],
   }),
@@ -29,15 +27,52 @@ export const Route = createFileRoute("/")({
 });
 
 const SAMPLE: Array<{ category: string; heading: string | null; content: string }> = [
-  { category: "spanish", heading: "gracias", content: "means thank you — pair with 'de nada' (you're welcome)." },
-  { category: "spanish", heading: "ser vs estar", content: "ser = permanent (soy alto). estar = temporary (estoy cansado)." },
-  { category: "ai-ml", heading: "supervised vs unsupervised", content: "supervised = labeled data (spam/not spam). unsupervised = find structure (k-means clusters)." },
-  { category: "chess", heading: "italian opening", content: "1.e4 e5 2.Nf3 Nc6 3.Bc4 — targets the weak f7 pawn early." },
-  { category: "piano", heading: "C major scale", content: "C D E F G A B — all white keys, thumb-under on F." },
-  { category: "rubik", heading: "F2L intuition", content: "pair the corner + edge in the top layer, insert together — no memorization needed." },
-  { category: "reactjs", heading: "useMemo", content: "cache expensive derived values across renders. Don't wrap trivial math." },
-  { category: "tamil", heading: "vanakkam", content: "hello / greetings — respectful, works any time of day." },
-  { category: "pokemon", heading: "type chart tip", content: "Ghost beats Psychic. Dark beats Ghost. Fairy beats Dark." },
+  {
+    category: "spanish",
+    heading: "gracias",
+    content: "means thank you — pair with 'de nada' (you're welcome).",
+  },
+  {
+    category: "spanish",
+    heading: "ser vs estar",
+    content: "ser = permanent (soy alto). estar = temporary (estoy cansado).",
+  },
+  {
+    category: "ai-ml",
+    heading: "supervised vs unsupervised",
+    content:
+      "supervised = labeled data (spam/not spam). unsupervised = find structure (k-means clusters).",
+  },
+  {
+    category: "chess",
+    heading: "italian opening",
+    content: "1.e4 e5 2.Nf3 Nc6 3.Bc4 — targets the weak f7 pawn early.",
+  },
+  {
+    category: "piano",
+    heading: "C major scale",
+    content: "C D E F G A B — all white keys, thumb-under on F.",
+  },
+  {
+    category: "rubik",
+    heading: "F2L intuition",
+    content: "pair the corner + edge in the top layer, insert together — no memorization needed.",
+  },
+  {
+    category: "reactjs",
+    heading: "useMemo",
+    content: "cache expensive derived values across renders. Don't wrap trivial math.",
+  },
+  {
+    category: "tamil",
+    heading: "vanakkam",
+    content: "hello / greetings — respectful, works any time of day.",
+  },
+  {
+    category: "pokemon",
+    heading: "type chart tip",
+    content: "Ghost beats Psychic. Dark beats Ghost. Fairy beats Dark.",
+  },
 ];
 
 function JotDownPage() {
@@ -69,10 +104,7 @@ function JotDownPage() {
       if ((data ?? []).length === 0 && !seededRef.current) {
         seededRef.current = true;
         const rows = SAMPLE.map((s) => ({ ...s, user_id: user.id }));
-        const { data: inserted } = await supabase
-          .from("jots")
-          .insert(rows)
-          .select();
+        const { data: inserted } = await supabase.from("jots").insert(rows).select();
         setNotes(
           (inserted ?? []).sort(
             (a, b) => +new Date(b.created_at) - +new Date(a.created_at),
@@ -144,7 +176,7 @@ function JotDownPage() {
 
   if (loading || !user) {
     return (
-      <div className="grid min-h-screen place-items-center">
+      <div className="grid min-h-[100dvh] place-items-center px-4">
         <div className="glass rounded-full px-6 py-3 text-sm text-muted-foreground">
           Loading your notebook…
         </div>
@@ -155,56 +187,49 @@ function JotDownPage() {
   return (
     <Shell>
       {/* Hero */}
-      <section className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section className="mb-8 flex flex-col justify-between gap-6 sm:mb-10 md:flex-row md:items-end">
         <div>
           <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-muted-foreground">
             <Sparkles className="h-3 w-3" /> Your daily jot-down
           </span>
-          <h1 className="mt-3 max-w-2xl font-display text-5xl leading-[1.05] sm:text-6xl">
+          <h1 className="mt-3 max-w-2xl font-display text-[2rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] md:text-6xl">
             <span className="gradient-text">Every tiny thought,</span>
-            <br />
-            a little sparkle.
+            <br />a little sparkle.
           </h1>
-          <p className="mt-3 max-w-lg text-muted-foreground">
+          <p className="mt-3 max-w-lg text-sm text-muted-foreground sm:text-base">
             Type <span className="font-semibold text-foreground">category - heading - content</span>{" "}
             in the bar below. Each category becomes a living tile.
           </p>
         </div>
         <div className="flex gap-3">
-          <div className="glass rounded-3xl px-5 py-4">
-            <div className="font-display text-3xl gradient-text">{stats.total}</div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              jots
-            </div>
+          <div className="glass flex-1 rounded-3xl px-4 py-3 sm:flex-none sm:px-5 sm:py-4">
+            <div className="gradient-text font-display text-2xl sm:text-3xl">{stats.total}</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">jots</div>
           </div>
-          <div className="glass rounded-3xl px-5 py-4">
-            <div className="font-display text-3xl gradient-text">
+          <div className="glass flex-1 rounded-3xl px-4 py-3 sm:flex-none sm:px-5 sm:py-4">
+            <div className="gradient-text font-display text-2xl sm:text-3xl">
               {stats.categories}
             </div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              categories
-            </div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">categories</div>
           </div>
         </div>
       </section>
 
       {/* Category tiles — max 4, medium size */}
       {initializing ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="glass h-72 animate-pulse rounded-4xl" />
+            <div key={i} className="glass h-60 animate-pulse rounded-4xl sm:h-72" />
           ))}
         </div>
       ) : topGroups.length === 0 ? (
-        <div className="glass grid place-items-center rounded-4xl p-16 text-center">
+        <div className="glass grid place-items-center rounded-4xl p-10 text-center sm:p-16">
           <p className="font-display text-2xl">Your notebook is fresh.</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Type below to add your first jot.
-          </p>
+          <p className="mt-2 text-sm text-muted-foreground">Type below to add your first jot.</p>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             {topGroups.map(({ cat, items }) => {
               const s = styleFor(cat);
               const latest = items[0];
@@ -212,7 +237,7 @@ function JotDownPage() {
                 <button
                   key={cat}
                   onClick={() => setOpenCat(cat)}
-                  className="group relative overflow-hidden rounded-4xl text-left shadow-[0_20px_60px_-25px_rgba(120,80,200,0.35)] ring-1 ring-white/40 transition hover:-translate-y-1 hover:shadow-[var(--shadow-glow)]"
+                  className="group relative overflow-hidden rounded-4xl text-left shadow-[0_20px_60px_-25px_rgba(120,80,200,0.35)] ring-1 ring-white/40 transition active:scale-[0.99] sm:hover:-translate-y-1 sm:hover:shadow-[var(--shadow-glow)]"
                 >
                   <img
                     src={s.cover}
@@ -223,26 +248,25 @@ function JotDownPage() {
                     className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-                  <div className="relative flex h-72 flex-col justify-between p-6 text-white">
-                    <div className="flex items-start justify-between">
-                      <span className="glass inline-flex items-center gap-2 rounded-full bg-white/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
+                  <div className="relative flex h-60 flex-col justify-between p-5 text-white sm:h-72 sm:p-6">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="glass inline-flex min-w-0 items-center gap-2 rounded-full bg-white/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
                         <span className="text-base leading-none">{s.emoji}</span>
-                        {prettyCategory(cat)}
+                        <span className="truncate">{prettyCategory(cat)}</span>
                       </span>
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-white/25 backdrop-blur transition group-hover:bg-white/40">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/25 backdrop-blur transition group-hover:bg-white/40">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
                     <div>
                       <div className="mb-1 text-[11px] font-medium uppercase tracking-wider text-white/70">
-                        latest · {formatDistanceToNow(new Date(latest.created_at), { addSuffix: true })}
+                        latest ·{" "}
+                        {formatDistanceToNow(new Date(latest.created_at), { addSuffix: true })}
                       </div>
-                      <div className="font-display text-2xl leading-tight drop-shadow">
+                      <div className="line-clamp-2 font-display text-xl leading-tight drop-shadow sm:text-2xl">
                         {latest.heading ?? latest.content.slice(0, 60)}
                       </div>
-                      <p className="mt-2 line-clamp-2 text-sm text-white/85">
-                        {latest.content}
-                      </p>
+                      <p className="mt-2 line-clamp-2 text-sm text-white/85">{latest.content}</p>
                       <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs backdrop-blur">
                         {items.length} {items.length === 1 ? "jot" : "jots"} · tap to open
                       </div>
@@ -270,11 +294,11 @@ function JotDownPage() {
       {/* Expanded modal — 3/4 of window, shows all jots for the tapped category */}
       {openGroup && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-3 backdrop-blur-sm sm:p-4"
           onClick={() => setOpenCat(null)}
         >
           <div
-            className="relative flex h-[85vh] w-full max-w-6xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl ring-1 ring-white/60 sm:h-[80vh] sm:w-[80vw]"
+            className="relative flex h-[88dvh] w-full max-w-6xl overflow-hidden rounded-[1.75rem] bg-white shadow-2xl ring-1 ring-white/60 sm:h-[80dvh] sm:w-[80vw] sm:rounded-[2.5rem]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* left cover */}
@@ -300,12 +324,19 @@ function JotDownPage() {
             </div>
 
             {/* right: list of jots */}
-            <div className="flex flex-1 flex-col">
-              <div className="flex items-center justify-between border-b border-black/5 px-6 py-4 md:hidden">
-                <div className="font-display text-2xl">{prettyCategory(openGroup.cat)}</div>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex items-center justify-between gap-3 border-b border-black/5 px-5 py-3.5 sm:px-6 sm:py-4 md:hidden">
+                <div className="min-w-0">
+                  <div className="truncate font-display text-xl sm:text-2xl">
+                    {styleFor(openGroup.cat).emoji} {prettyCategory(openGroup.cat)}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">
+                    {openGroup.items.length} {openGroup.items.length === 1 ? "jot" : "jots"}
+                  </div>
+                </div>
                 <button
                   onClick={() => setOpenCat(null)}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-black/5 hover:bg-black/10"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/5 hover:bg-black/10"
                   aria-label="Close"
                 >
                   <X className="h-4 w-4" />
@@ -319,32 +350,28 @@ function JotDownPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="flex-1 space-y-4 overflow-y-auto p-6 sm:p-8">
+              <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 sm:space-y-4 sm:p-8">
                 {openGroup.items.map((n) => (
                   <article
                     key={n.id}
-                    className="rounded-3xl border border-black/5 bg-gradient-to-br from-white to-[color:var(--muted)]/40 p-5 shadow-sm transition hover:shadow-md"
+                    className="rounded-3xl border border-black/5 bg-gradient-to-br from-white to-[color:var(--muted)]/40 p-4 shadow-sm transition hover:shadow-md sm:p-5"
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-xl">
-                        {n.heading ?? "Note"}
-                      </h3>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display text-lg sm:text-xl">{n.heading ?? "Note"}</h3>
                       <span className="text-[11px] text-muted-foreground">
                         {format(new Date(n.created_at), "MMM d · h:mm a")}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-                      {n.content}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/85">{n.content}</p>
                   </article>
                 ))}
               </div>
 
-              <div className="border-t border-black/5 px-6 py-4 text-right">
+              <div className="border-t border-black/5 px-4 py-3 text-center sm:px-6 sm:py-4 sm:text-right">
                 <Link
                   to="/category/$slug"
                   params={{ slug: openGroup.cat }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-primary)] px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[image:var(--gradient-primary)] px-5 py-3 text-sm font-medium text-primary-foreground shadow-[var(--shadow-glow)] sm:w-auto sm:py-2.5"
                 >
                   Open day-by-day view
                   <ArrowUpRight className="h-4 w-4" />
@@ -356,24 +383,28 @@ function JotDownPage() {
       )}
 
       {/* Composer */}
-      <div className="fixed inset-x-0 bottom-0 z-30 px-4 pb-6">
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-30 px-3 sm:px-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             send();
           }}
-          className="mx-auto flex max-w-3xl items-center gap-2 glass rounded-full p-2 shadow-[var(--shadow-glow)]"
+          className="glass mx-auto flex max-w-3xl items-center gap-2 rounded-full p-2 shadow-[var(--shadow-glow)]"
         >
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="spanish - gracias - means thank you"
-            className="flex-1 rounded-full bg-transparent px-5 py-3 text-sm outline-none placeholder:text-muted-foreground"
+            enterKeyHint="send"
+            autoCapitalize="none"
+            autoCorrect="off"
+            /* text-base (16px) on mobile stops iOS from zooming in on focus */
+            className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-3 text-base outline-none placeholder:text-muted-foreground sm:px-5 sm:text-sm"
           />
           <button
             type="submit"
             disabled={sending || !text.trim()}
-            className="grid h-11 w-11 place-items-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)] transition hover:opacity-90 disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)] transition hover:opacity-90 disabled:opacity-50"
             aria-label="Save jot"
           >
             <Send className="h-4 w-4" />

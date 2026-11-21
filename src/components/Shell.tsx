@@ -12,13 +12,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 pt-5 px-4 sm:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 glass rounded-full px-5 py-3">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-8 sm:pt-5">
+        <div className="glass mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full px-3 py-2 sm:gap-4 sm:px-5 sm:py-3">
+          <Link to="/" className="flex shrink-0 items-center gap-2">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="font-display text-xl tracking-tight">
+            <span className="hidden font-display text-xl tracking-tight min-[420px]:inline">
               <span className="gradient-text">Jotify</span>
             </span>
           </Link>
@@ -27,29 +27,31 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link
               to="/"
               className={
-                "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition " +
+                "flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition sm:px-4 " +
                 (isJot
                   ? "bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]"
                   : "text-muted-foreground hover:text-foreground")
               }
             >
-              <Sparkles className="h-4 w-4" /> Jot-Down
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Jot-Down</span>
             </Link>
             <Link
               to="/categories"
               className={
-                "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition " +
+                "flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition sm:px-4 " +
                 (isCat
                   ? "bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]"
                   : "text-muted-foreground hover:text-foreground")
               }
             >
-              <Grid3x3 className="h-4 w-4" /> Categories
+              <Grid3x3 className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Categories</span>
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden text-xs text-muted-foreground sm:inline">
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="hidden max-w-[140px] truncate text-xs text-muted-foreground lg:inline">
               {user?.email}
             </span>
             <button
@@ -57,7 +59,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 await supabase.auth.signOut();
                 toast.success("See you soon ✨");
               }}
-              className="grid h-9 w-9 place-items-center rounded-full glass text-muted-foreground hover:text-foreground"
+              className="glass grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-foreground"
               aria-label="Sign out"
             >
               <LogOut className="h-4 w-4" />
@@ -66,7 +68,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8">{children}</main>
+      <main className="mx-auto max-w-7xl px-3 pb-32 pt-6 sm:px-8 sm:pt-8">{children}</main>
     </div>
   );
 }

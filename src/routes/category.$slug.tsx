@@ -69,10 +69,8 @@ function CategoryDetail() {
 
   if (loading || !user)
     return (
-      <div className="grid min-h-screen place-items-center">
-        <div className="glass rounded-full px-6 py-3 text-sm text-muted-foreground">
-          Loading…
-        </div>
+      <div className="grid min-h-[100dvh] place-items-center px-4">
+        <div className="glass rounded-full px-6 py-3 text-sm text-muted-foreground">Loading…</div>
       </div>
     );
 
@@ -85,15 +83,17 @@ function CategoryDetail() {
         <ArrowLeft className="h-3.5 w-3.5" /> All categories
       </Link>
 
-      <section className={`glass-tile ${s.tile} mt-4 flex items-center gap-5 rounded-4xl p-8`}>
-        <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white/70 text-5xl shadow-sm">
+      <section
+        className={`glass-tile ${s.tile} mt-4 flex flex-col items-start gap-4 rounded-4xl p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-8`}
+      >
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl bg-white/70 text-4xl shadow-sm sm:h-20 sm:w-20 sm:text-5xl">
           {s.emoji}
         </span>
-        <div>
+        <div className="min-w-0">
           <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Category
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl">
+          <h1 className="break-words font-display text-3xl sm:text-4xl md:text-5xl">
             {prettyCategory(slug)}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -108,26 +108,23 @@ function CategoryDetail() {
           <div className="glass h-24 animate-pulse rounded-3xl" />
         </div>
       ) : grouped.length === 0 ? (
-        <div className="glass mt-10 rounded-4xl p-16 text-center">
+        <div className="glass mt-10 rounded-4xl p-10 text-center sm:p-16">
           <p className="font-display text-2xl">Nothing here yet.</p>
           <p className="mt-2 text-sm text-muted-foreground">
             Go to Jot-Down and type{" "}
-            <span className="font-semibold text-foreground">
-              {slug} - heading - note
-            </span>
-            .
+            <span className="font-semibold text-foreground">{slug} - heading - note</span>.
           </p>
         </div>
       ) : (
-        <div className="mt-10 space-y-10">
+        <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
           {grouped.map(([day, items]) => (
             <div key={day}>
               <div className="mb-4 flex items-center gap-3">
-                <div className="glass rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="glass shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:px-4">
                   {dayLabel(new Date(day))}
                 </div>
                 <div className="h-px flex-1 bg-border" />
-                <div className="text-xs text-muted-foreground">
+                <div className="shrink-0 text-xs text-muted-foreground">
                   {items.length} {items.length === 1 ? "entry" : "entries"}
                 </div>
               </div>
@@ -136,19 +133,17 @@ function CategoryDetail() {
                 {items.map((n) => (
                   <article
                     key={n.id}
-                    className="glass rounded-3xl p-5 transition hover:shadow-[var(--shadow-glow)]"
+                    className="glass rounded-3xl p-4 transition hover:shadow-[var(--shadow-glow)] sm:p-5"
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-xl text-foreground">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display text-lg text-foreground sm:text-xl">
                         {n.heading ?? "Note"}
                       </h3>
                       <span className="text-[11px] text-muted-foreground">
                         {format(new Date(n.created_at), "h:mm a")}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-                      {n.content}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/85">{n.content}</p>
                   </article>
                 ))}
               </div>
